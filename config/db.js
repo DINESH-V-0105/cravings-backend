@@ -10,6 +10,11 @@ const db = mysql.createPool({
     database: process.env.DB_NAME,
     port: process.env.DB_PORT || 3306,
 
+    // Enable TLS for TiDB Cloud
+    ssl: process.env.DB_SSL === "true"
+        ? { minVersion: "TLSv1.2" }
+        : undefined,
+
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
